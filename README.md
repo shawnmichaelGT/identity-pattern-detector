@@ -76,8 +76,8 @@ Visit `http://localhost:8080` to paste transcripts, test preset archetypes, and 
 
 ## 🛡️ Why Open-Source & Open-Weight AI?
 
-1. **Absolute Client Confidentiality:** Executive coaching transcripts discuss board politics, enterprise M&A vulnerability, and founder imposter syndrome. Sending private reflections to closed third-party cloud APIs poses unacceptable compliance risks. With open weights (e.g. **Qwen 2.5**, **Hermes 3**, **Llama 3.2**), you can self-host on private infrastructure (or locally via Ollama / vLLM) with zero data retention.
-2. **Predictable Unit Economics:** Running high-frequency background analysis across dozens of clients on proprietary metered APIs destroys SaaS margins. Flat-rate open-weight instances on Render make running this service cost pennies per client.
+1. **Client Confidentiality:** Coaching reflections are some of the most private text a person writes. Out of the box, the detector sends text to OpenRouter, a third-party API, so OpenRouter's data policy applies. To keep text on infrastructure you control, point `OPEN_AI_API_BASE` at a self-hosted OpenAI-compatible endpoint (for example Ollama at `http://localhost:11434/v1` or vLLM serving **Qwen 2.5**, **Hermes 3** or **Llama 3.2**) and set `OPEN_AI_API_KEY` to any non-empty value. Or leave the key unset and use the offline rule engine below, which sends nothing anywhere.
+2. **Cost:** The default model is a 7B open-weight model, which is inexpensive to call through a gateway. Self-hosting replaces per-token billing with a fixed server cost.
 3. **Deterministic Fallback Engine:** If no LLM endpoint or API key is configured, the detector automatically falls back to an offline heuristic rule engine, ensuring tests and local development work reliably out of the box.
 
 ---
@@ -96,12 +96,12 @@ This project includes a native `render.yaml` blueprint for 1-click deployment on
 ## 🔗 The Commercial Upstream Engine
 
 This micro-tool is an open-source extraction of the **Identity Breakthrough Engine (IBE)**—a full multi-tenant between-session SaaS for professional coaching practices that provides:
-- Automated WhatsApp & Web conversational reflection agents
+- Conversational reflection agents over SMS, WhatsApp and the web
 - Longitudinal pattern tracking across weeks of client journals
 - Auto-generated 1-page pre-session briefing PDFs for coaches
 - Custom methodology schema injection (Identity-Driven Leadership™, R.E.A.L. Mastery™)
 
-For more information on the full commercial engine, visit [Identity Breakthrough Engine](https://github.com/shawnmichaelGT/identity-breakthrough-engine).
+The full engine is a private commercial product. Learn more at [getidentitydriven.com](https://getidentitydriven.com).
 
 ---
 
